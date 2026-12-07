@@ -1,0 +1,340 @@
+.tr-brief {
+  --brief-paper: #e8e5da;
+  --brief-ink: #20221e;
+  --brief-muted: #5c5b53;
+  --brief-rule: #9a978a;
+  --brief-fire: #a53b1a;
+  color-scheme: light;
+  background: var(--brief-paper);
+  color: var(--brief-ink);
+  font-family: var(--body, Arial, sans-serif);
+  scroll-margin-top: 32px;
+}
+.tr-brief [hidden] {
+  display: none !important;
+}
+.tr-brief *,
+.tr-brief *::before,
+.tr-brief *::after {
+  box-sizing: border-box;
+}
+.tr-brief ::selection {
+  background: #f8a287;
+  color: #171810;
+}
+.tr-brief__wrap {
+  width: min(calc(100% - 2 * var(--gutter, 20px)), 1320px);
+  padding-block: clamp(64px, 8vw, 122px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  align-items: start;
+  gap: clamp(28px, 7.8vw, 114px);
+}
+.tr-brief__intro > h2 {
+  margin: 0;
+  color: var(--brief-ink);
+  font: 720 clamp(54px, 7.2vw, 108px) / 0.91 var(--display, Arial, sans-serif);
+  letter-spacing: -0.04em;
+}
+.tr-brief__intro > h2 span {
+  color: var(--brief-fire);
+}
+.tr-brief__intro > p {
+  margin: clamp(20px, 2.6vw, 40px) 0 0;
+  max-width: 31ch;
+  font-size: clamp(16px, 1.35vw, 20px);
+  line-height: 1.45;
+}
+.tr-brief__sheet {
+  min-width: 0;
+  border-top: 3px solid var(--brief-ink);
+}
+.tr-brief__cap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--brief-rule);
+  padding: 11px 0;
+  font: 600 11px/1.4 var(--mono, monospace);
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+}
+.tr-brief__cap > :last-child {
+  color: var(--brief-muted);
+  text-align: right;
+}
+.tr-brief__form,
+.tr-brief__result {
+  display: grid;
+  gap: 26px;
+  padding-top: 26px;
+}
+.tr-brief__row {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(96px, 1fr);
+  gap: clamp(14px, 2vw, 32px);
+}
+.tr-brief__field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.tr-brief__field > label,
+.tr-brief__goals > legend {
+  margin: 0;
+  padding: 0;
+  color: var(--brief-ink);
+  font-weight: 650;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.tr-brief__field > label small {
+  margin-left: 0.5em;
+  color: var(--brief-muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+.tr-brief__field input:not([type="checkbox"]),
+.tr-brief__field textarea {
+  width: 100%;
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 11px 0;
+  appearance: none;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--brief-rule);
+  background: transparent;
+  color: var(--brief-ink);
+  caret-color: var(--brief-fire);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.tr-brief__field input::placeholder,
+.tr-brief__field textarea::placeholder {
+  color: var(--brief-muted);
+  opacity: 1;
+}
+.tr-brief__field textarea {
+  resize: vertical;
+  min-height: 63px;
+}
+.tr-brief__field input[aria-invalid="true"],
+.tr-brief__field textarea[aria-invalid="true"] {
+  border-bottom-color: var(--brief-fire);
+}
+.tr-brief :where(input:not([type="checkbox"]), textarea, button):focus-visible {
+  outline: 2px solid var(--brief-fire);
+  outline-offset: 3px;
+}
+.tr-brief .tr-brief__goals {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.tr-brief__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.tr-brief__options label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 1px solid var(--brief-rule);
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.tr-brief__options input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--brief-ink);
+}
+.tr-brief__options label:has(:checked) {
+  border-color: var(--brief-ink);
+  background: #d9d6ca;
+}
+.tr-brief__options label:has(:focus-visible) {
+  outline: 2px solid var(--brief-fire);
+  outline-offset: 3px;
+}
+.tr-brief__options input:focus-visible {
+  outline: none;
+}
+.tr-brief__preset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 14px;
+  width: fit-content;
+  margin-top: 4px;
+  padding-left: 10px;
+  border-left: 2px solid var(--brief-fire);
+}
+.tr-brief__preset > p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.tr-brief__preset .tr-brief__edit {
+  min-height: 44px;
+}
+.tr-brief__button,
+.tr-brief__plain,
+.tr-brief__edit {
+  min-height: 46px;
+  border-radius: 0;
+  cursor: pointer;
+  font: 600 15px/1.35 var(--body, Arial, sans-serif);
+}
+.tr-brief__button {
+  width: fit-content;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 13px 18px;
+  border: 1px solid var(--brief-ink);
+  background: var(--brief-ink);
+  color: var(--brief-paper);
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease;
+}
+.tr-brief__button svg {
+  flex: none;
+}
+.tr-brief__button:active {
+  transform: translateY(1px);
+}
+.tr-brief__plain,
+.tr-brief__edit {
+  color: var(--brief-ink);
+  background: transparent;
+}
+.tr-brief__plain {
+  border: 1px solid var(--brief-rule);
+  padding: 12px 18px;
+}
+.tr-brief__edit {
+  justify-self: start;
+  padding: 5px 0;
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  font-size: 14px;
+}
+.tr-brief__footnote,
+.tr-brief__message,
+.tr-brief__error {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.tr-brief__footnote {
+  margin-top: -15px;
+  color: var(--brief-muted);
+}
+.tr-brief__error {
+  color: #8d2c14;
+}
+.tr-brief__result h3 {
+  margin: 0;
+  font: 640 clamp(30px, 3.9vw, 54px) / 1 var(--display, Arial, sans-serif);
+  letter-spacing: -0.035em;
+}
+.tr-brief__result h3:focus {
+  outline: none;
+}
+.tr-brief__result dl {
+  display: grid;
+  margin: 0;
+}
+.tr-brief__result dl > div {
+  display: grid;
+  grid-template-columns: minmax(90px, 0.75fr) minmax(0, 2fr);
+  gap: 14px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-top: 1px solid var(--brief-rule);
+}
+.tr-brief__result dl > div:last-of-type {
+  border-bottom: 1px solid var(--brief-rule);
+}
+.tr-brief__result dt {
+  color: var(--brief-muted);
+  font-size: 13px;
+}
+.tr-brief__result dd {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.tr-brief__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tr-brief__message {
+  margin-top: -12px;
+}
+.tr-brief__message:empty {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tr-brief__options label:hover,
+  .tr-brief__plain:hover {
+    border-color: var(--brief-ink);
+  }
+  .tr-brief__button:hover {
+    background: #3c3e36;
+  }
+  .tr-brief__edit:hover {
+    color: var(--brief-fire);
+  }
+}
+@media (max-width: 760px) {
+  .tr-brief__wrap {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .tr-brief__intro > p {
+    max-width: 43ch;
+  }
+  .tr-brief__intro > h2 {
+    font-size: clamp(58px, 9.5vw, 78px);
+  }
+  .tr-brief__form,
+  .tr-brief__result {
+    gap: 23px;
+  }
+}
+@media (max-width: 360px) {
+  .tr-brief__row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .tr-brief__result dl > div {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tr-brief__button {
+    transition: none;
+  }
+}
