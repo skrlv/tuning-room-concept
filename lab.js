@@ -9,35 +9,38 @@
   const presets = {
     balance: {
       gains: [0, 0, 0],
+      trimDb: 0,
       levels: [
-        -44, -43, -43, -40, -36, -34, -34, -30, -30, -30, -27, -27, -27, -27,
-        -30, -30, -31, -31, -32, -32, -32, -32, -35, -35, -34, -33, -33, -33,
-        -33, -34, -34, -34, -35, -36, -37, -41, -41, -47, -47, -47, -47, -47,
-        -47, -47, -48, -49, -50, -52, -52, -55, -55, -55, -55, -55, -54, -54,
-        -54, -53, -53, -53, -52, -52, -52, -51, -51, -50, -50, -49, -49, -48,
-        -49, -50,
+        -50, -48, -48, -42, -37, -35, -34, -34, -35, -36, -36, -36, -37, -38,
+        -40, -40, -40, -40, -41, -40, -40, -40, -39, -42, -42, -43, -45, -44,
+        -45, -44, -43, -45, -42, -43, -43, -47, -47, -47, -46, -47, -46, -46,
+        -47, -48, -48, -47, -48, -48, -50, -51, -51, -51, -52, -52, -53, -52,
+        -52, -53, -54, -54, -54, -54, -54, -53, -53, -53, -53, -53, -54, -54,
+        -54, -55,
       ],
     },
     voice: {
       gains: [-8, 5.5, -3],
+      trimDb: 1.27,
       levels: [
-        -51, -50, -50, -48, -44, -42, -42, -38, -38, -37, -35, -35, -34, -34,
-        -37, -37, -37, -37, -36, -36, -36, -36, -37, -37, -35, -34, -34, -33,
-        -33, -33, -33, -33, -34, -35, -36, -39, -39, -46, -44, -43, -43, -43,
-        -43, -43, -44, -44, -47, -50, -50, -56, -56, -56, -56, -56, -56, -56,
-        -56, -55, -55, -55, -55, -55, -54, -54, -53, -53, -52, -52, -52, -51,
-        -52, -54,
+        -57, -54, -54, -48, -43, -41, -41, -40, -41, -42, -42, -42, -44, -44,
+        -45, -45, -44, -44, -44, -43, -42, -41, -40, -43, -42, -43, -45, -43,
+        -43, -42, -41, -42, -39, -40, -40, -44, -43, -43, -42, -41, -40, -40,
+        -41, -42, -42, -42, -42, -43, -46, -47, -48, -49, -50, -51, -52, -52,
+        -52, -53, -54, -55, -55, -55, -55, -55, -55, -55, -55, -55, -55, -55,
+        -56, -57,
       ],
     },
     bass: {
       gains: [6, -3.5, -5],
+      trimDb: -3.39,
       levels: [
-        -38, -37, -37, -34, -30, -29, -28, -25, -24, -24, -21, -22, -22, -21,
-        -25, -26, -27, -27, -28, -28, -29, -30, -33, -34, -33, -32, -32, -33,
-        -33, -34, -34, -34, -35, -37, -38, -41, -42, -46, -46, -47, -47, -48,
-        -48, -48, -49, -49, -50, -51, -51, -53, -53, -53, -53, -53, -54, -54,
-        -54, -54, -54, -54, -54, -54, -54, -54, -54, -54, -53, -53, -53, -53,
-        -53, -54,
+        -48, -45, -45, -39, -34, -32, -32, -31, -32, -33, -33, -34, -35, -36,
+        -38, -38, -39, -39, -40, -41, -41, -41, -41, -45, -45, -46, -48, -48,
+        -48, -48, -47, -49, -46, -47, -47, -52, -52, -53, -52, -53, -53, -53,
+        -54, -55, -55, -54, -54, -55, -56, -57, -57, -57, -58, -58, -59, -60,
+        -60, -60, -61, -62, -62, -62, -62, -62, -62, -62, -62, -62, -62, -62,
+        -63, -63,
       ],
     },
   };
@@ -48,6 +51,7 @@
   const elapsed = find(".lab-elapsed");
   const length = find(".lab-length");
   const progress = find(".lab-progress");
+  const clipDuration = progress.max;
   const volume = find(".lab-volume input");
   const status = find(".lab-message");
   const line = find(".lab-line");
@@ -147,6 +151,8 @@
         filter.gain.value = presets[current].gains[i];
         return filter;
       });
+      const trim = context.createGain();
+      trim.gain.value = 10 ** (presets[current].trimDb / 20);
       const analyser = context.createAnalyser();
       analyser.fftSize = 8192;
       analyser.smoothingTimeConstant = 0.72;
@@ -158,6 +164,7 @@
       filters[0]
         .connect(filters[1])
         .connect(filters[2])
+        .connect(trim)
         .connect(analyser)
         .connect(gain)
         .connect(context.destination);
@@ -177,6 +184,7 @@
       processor = {
         context,
         filters,
+        trim,
         analyser,
         gain,
         bands,
@@ -191,7 +199,7 @@
   function useFile(preset, position = 0) {
     mediaVersion++;
     nextPosition = position;
-    audio.src = new URL("room-" + preset + ".mp3", assetRoot).href;
+    audio.src = new URL("room-" + preset + ".mp3?v=night-owl", assetRoot).href;
     if (fileMode) audio.volume = Number(volume.value) / 100;
     audio.load();
   }
@@ -217,6 +225,11 @@
     find('input[value="' + preset + '"]').checked = true;
     if (processor) {
       const time = processor.context.currentTime;
+      processor.trim.gain.setTargetAtTime(
+        10 ** (presets[preset].trimDb / 20),
+        time,
+        0.024,
+      );
       processor.filters.forEach((filter, i) => {
         filter.gain.setTargetAtTime(presets[preset].gains[i], time, 0.024);
       });
@@ -235,7 +248,9 @@
   }
 
   function tick() {
-    const duration = Number.isFinite(audio.duration) ? audio.duration : 17.44;
+    const duration = Number.isFinite(audio.duration)
+      ? audio.duration
+      : clipDuration;
     progress.max = duration;
     progress.value = audio.currentTime;
     elapsed.textContent = clock(audio.currentTime);
